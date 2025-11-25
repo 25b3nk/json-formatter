@@ -1,0 +1,142 @@
+/* ===========================
+   Responsive Layout Styles
+   =========================== */
+
+/* Mobile-first approach: Base styles are for mobile, then enhance for larger screens */
+
+/* Small devices (phones, less than 768px) */
+@media (max-width: 767px) {
+    /* Container adjustments for mobile */
+    .container {
+        padding: var(--spacing-md);
+    }
+    
+    /* Header adjustments */
+    header {
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 0.875rem;
+    }
+    
+    /* Vertical stack layout for mobile */
+    .formatter-layout {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    /* Adjust section heights for mobile */
+    .json-input,
+    .json-output {
+        min-height: 250px;
+        font-size: 0.8125rem;
+    }
+    
+    /* Control panel adjustments */
+    .control-panel {
+        gap: var(--spacing-sm);
+    }
+    
+    .btn {
+        flex: 1 1 calc(50% - var(--spacing-sm));
+        min-width: 0;
+        font-size: 0.8125rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    /* Error and success messages */
+    .error-container,
+    .success-container {
+        font-size: 0.8125rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    /* Side-by-side layout for tablets and desktop */
+    .formatter-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    /* Ensure adequate height for side-by-side view */
+    .json-input,
+    .json-output {
+        min-height: 400px;
+    }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+    .container {
+        padding: var(--spacing-xl);
+    }
+    
+    header h1 {
+        font-size: 2.25rem;
+    }
+    
+    .subtitle {
+        font-size: 1.125rem;
+    }
+    
+    /* Increase height for larger screens */
+    .json-input,
+    .json-output {
+        min-height: 500px;
+    }
+}
+
+/* Extra large devices (large desktops, 1400px and up) */
+@media (min-width: 1400px) {
+    .json-input,
+    .json-output {
+        min-height: 600px;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Landscape orientation adjustments for mobile devices */
+@media (max-width: 767px) and (orientation: landscape) {
+    .json-input,
+    .json-output {
+        min-height: 200px;
+    }
+    
+    header {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    header h1 {
+        font-size: 1.25rem;
+    }
+    
+    .subtitle {
+        display: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .control-panel,
+    .error-container,
+    .success-container {
+        display: none;
+    }
+    
+    .formatter-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .json-input,
+    .json-output {
+        border: 1px solid #000;
+        min-height: auto;
+    }
+}

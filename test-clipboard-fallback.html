@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipboard Fallback Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .success {
+            color: #16a34a;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc2626;
+            font-weight: bold;
+        }
+        .info {
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #0284c7;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Clipboard Fallback Test</h1>
+    
+    <div class="info">
+        <strong>Purpose:</strong> This page tests the clipboard functionality with and without the Clipboard API.
+        <br><br>
+        <strong>Instructions:</strong>
+        <ol>
+            <li>Test "Copy with Clipboard API" - should work in modern browsers</li>
+            <li>Test "Copy with Fallback" - simulates older browsers</li>
+            <li>Test "Disable API & Copy" - disables API and uses fallback automatically</li>
+            <li>After each test, paste (Ctrl/Cmd+V) into a text editor to verify</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 1: Modern Clipboard API</h2>
+        <p>This uses the modern <code>navigator.clipboard.writeText()</code> API.</p>
+        <button onclick="testClipboardAPI()">Copy with Clipboard API</button>
+        <div id="result1" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Fallback Method</h2>
+        <p>This uses the fallback <code>document.execCommand('copy')</code> method.</p>
+        <button onclick="testFallback()">Copy with Fallback</button>
+        <div id="result2" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Automatic Fallback</h2>
+        <p>This disables the Clipboard API and tests automatic fallback.</p>
+        <button onclick="disableAPIAndCopy()">Disable API & Copy</button>
+        <button onclick="restoreAPI()">Restore API</button>
+        <div id="result3" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Browser Detection</h2>
+        <button onclick="showBrowserInfo()">Show Browser Info</button>
+        <div id="result4" class="result"></div>
+    </div>
+
+    <script type="module">
+        import { copy } from './scripts/clipboard.js';
+        import { checkBrowserCompatibility, getBrowserInfo } from './scripts/browser-check.js';
+
+        const testText = '{"name":"Test User","age":30,"active":true,"data":[1,2,3]}';
+        let originalClipboard = navigator.clipboard;
+
+        // Test 1: Modern Clipboard API
+        window.testClipboardAPI = async function() {
+            const result = document.getElementById('result1');
+            result.innerHTML = 'Testing...';
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(testText);
+                    result.innerHTML = '<span class="success">✓ Success!</span> Text copied using Clipboard API.<br>Now paste (Ctrl/Cmd+V) to verify.';
+                } catch (error) {
+                    result.innerHTML = '<span class="error">✗ Failed:</span> ' + error.message;
+                }
+            } else {
+                result.innerHTML = '<span class="error">✗ Clipboard API not available</span>';
+            }
+        };
+
+        // Test 2: Fallback method
+        window.testFallback = function() {
+            const result = document.getElementById('result2');
+            result.innerHTML = 'Testing...';
+            
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = testText;
+                textarea.style.position = 'fixed';
+                textarea.style.top = '0';
+                textarea.style.left = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                if (successful) {
+                    result.innerHTML = '<span class="success">✓ Success!</span> Text copied using fallback method.<br>Now paste (Ctrl/Cmd+V) to verify.';
+                } else {
+                    result.innerHTML = '<span class="error">✗ Failed:</span> execCommand returned false';
+                }
+            } catch (error) {
+                result.innerHTML = '<span class="error">✗ Failed:</span> ' + error.message;
+            }
+        };
+
+        // Test 3: Disable API and test automatic fallback
+        window.disableAPIAndCopy = async function() {
+            const result = document.getElementById('result3');
+            result.innerHTML = 'Testing...';
+            
+            // Temporarily disable Clipboard API
+            const temp = navigator.clipboard;
+            delete navigator.clipboard;
+            
+            const success = await copy(testText);
+            
+            if (success) {
+                result.innerHTML = '<span class="success">✓ Success!</span> Automatic fallback worked!<br>Now paste (Ctrl/Cmd+V) to verify.<br><em>Note: Clipboard API is still disabled. Click "Restore API" to re-enable.</em>';
+            } else {
+                result.innerHTML = '<span class="error">✗ Failed:</span> Automatic fallback did not work';
+                navigator.clipboard = temp;
+            }
+        };
+
+        window.restoreAPI = function() {
+            const result = document.getElementById('result3');
+            navigator.clipboard = originalClipboard;
+            result.innerHTML = '<span class="success">✓ Clipboard API restored</span>';
+        };
+
+        // Test 4: Browser detection
+        window.showBrowserInfo = function() {
+            const result = document.getElementById('result4');
+            const compat = checkBrowserCompatibility();
+            const info = getBrowserInfo();
+            
+            let html = '<strong>Browser Information:</strong><br>';
+            html += `Name: ${info.name}<br>`;
+            html += `Version: ${info.version}<br>`;
+            html += `Mobile: ${info.isMobile ? 'Yes' : 'No'}<br>`;
+            html += `User Agent: ${info.userAgent}<br><br>`;
+            
+            html += '<strong>Compatibility:</strong><br>';
+            html += `Supported: ${compat.isSupported ? '<span class="success">Yes</span>' : '<span class="error">No</span>'}<br>`;
+            
+            if (compat.missingFeatures.length > 0) {
+                html += `Missing Features: ${compat.missingFeatures.join(', ')}<br>`;
+            }
+            
+            if (compat.warnings.length > 0) {
+                html += `<br><strong>Warnings:</strong><br>`;
+                compat.warnings.forEach(warning => {
+                    html += `• ${warning}<br>`;
+                });
+            }
+            
+            html += `<br><strong>Clipboard API:</strong> ${navigator.clipboard ? '<span class="success">Available</span>' : '<span class="error">Not Available (will use fallback)</span>'}`;
+            
+            result.innerHTML = html;
+        };
+
+        // Show browser info on load
+        window.addEventListener('load', () => {
+            console.log('Clipboard Fallback Test Page Loaded');
+            console.log('Clipboard API available:', !!navigator.clipboard);
+        });
+    </script>
+</body>
+</html>

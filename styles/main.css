@@ -1,0 +1,366 @@
+/* ===========================
+   CSS Reset & Base Styles
+   =========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-active: #1e40af;
+    --secondary-color: #64748b;
+    --secondary-hover: #475569;
+    --secondary-active: #334155;
+    
+    --bg-color: #ffffff;
+    --surface-color: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-color: #0f172a;
+    --text-muted: #64748b;
+    
+    --error-color: #dc2626;
+    --error-bg: #fef2f2;
+    --error-border: #fecaca;
+    
+    --success-color: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    background-color: var(--surface-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===========================
+   Container & Layout
+   =========================== */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+}
+
+header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.formatter-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ===========================
+   Section Styles
+   =========================== */
+
+.input-section,
+.output-section {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+    padding: var(--spacing-md);
+    background: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+/* ===========================
+   Input & Output Areas
+   =========================== */
+
+.json-input,
+.json-output {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    padding: var(--spacing-md);
+    min-height: 400px;
+    flex: 1;
+}
+
+.json-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.2s ease;
+}
+
+.json-input:focus {
+    background: var(--surface-color);
+}
+
+.json-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.json-output {
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow: auto;
+    white-space: pre;
+}
+
+.json-output:empty::before {
+    content: 'Formatted JSON will appear here...';
+    color: var(--text-muted);
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* Placeholder message for empty output */
+.placeholder-message {
+    color: var(--text-muted);
+    opacity: 0.6;
+    font-style: italic;
+    font-family: var(--font-sans);
+}
+
+/* ===========================
+   Control Panel & Buttons
+   =========================== */
+
+.control-panel {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-lg);
+}
+
+.btn {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    min-width: 100px;
+}
+
+.btn:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+    background-color: var(--primary-active);
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--secondary-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+    background-color: var(--secondary-active);
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Disabled Button State */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ===========================
+   Error Styling
+   =========================== */
+
+.error-container {
+    display: none;
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left: 4px solid var(--error-color);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    animation: slideIn 0.3s ease;
+}
+
+.error-container.visible {
+    display: block;
+}
+
+.error-container::before {
+    content: '⚠️';
+    font-size: 1.25rem;
+    margin-right: var(--spacing-sm);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Error state for input */
+.json-input.error {
+    border: 2px solid var(--error-color);
+    border-radius: var(--radius-md);
+}
+
+.input-section.error {
+    border-color: var(--error-color);
+    border-width: 2px;
+}
+
+/* ===========================
+   Success Message Styling
+   =========================== */
+
+.success-container {
+    display: none;
+    background-color: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-left: 4px solid var(--success-color);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    animation: slideIn 0.3s ease;
+}
+
+.success-container.visible {
+    display: block;
+}
+
+.success-container::before {
+    content: '✓';
+    font-size: 1.25rem;
+    margin-right: var(--spacing-sm);
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.success-message {
+    color: var(--success-color);
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* ===========================
+   Animations
+   =========================== */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ===========================
+   Utility Classes
+   =========================== */
+
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    animation: fadeOut 0.3s ease forwards;
+}

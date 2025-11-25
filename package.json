@@ -1,0 +1,17 @@
+{
+  "name": "json-formatter",
+  "version": "1.0.0",
+  "description": "A client-side JSON formatter and validator",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "devDependencies": {
+    "fast-check": "^3.15.0",
+    "jsdom": "^27.2.0",
+    "vitest": "^1.0.0"
+  }
+}

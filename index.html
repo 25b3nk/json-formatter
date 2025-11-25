@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter & Validator</title>
+    <meta name="description" content="Format, validate, and beautify JSON data instantly in your browser">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/syntax.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JSON Formatter & Validator</h1>
+            <p class="subtitle">Format and validate JSON instantly in your browser</p>
+        </header>
+
+        <main class="formatter-layout">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2>Input</h2>
+                </div>
+                <textarea 
+                    id="json-input" 
+                    class="json-input" 
+                    placeholder="Paste your JSON here..."
+                    aria-label="JSON input area"
+                    spellcheck="false"
+                ></textarea>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <div class="section-header">
+                    <h2>Output</h2>
+                </div>
+                <div 
+                    id="json-output" 
+                    class="json-output"
+                    aria-label="Formatted JSON output"
+                    aria-live="polite"
+                ></div>
+            </section>
+        </main>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="format-btn" class="btn btn-primary" aria-label="Format JSON">
+                Format
+            </button>
+            <button id="minify-btn" class="btn btn-secondary" aria-label="Minify JSON">
+                Minify
+            </button>
+            <button id="copy-btn" class="btn btn-secondary" aria-label="Copy formatted JSON">
+                Copy
+            </button>
+            <button id="clear-btn" class="btn btn-secondary" aria-label="Clear all">
+                Clear
+            </button>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-container" class="error-container" role="alert" aria-live="assertive"></div>
+
+        <!-- Success Message -->
+        <div id="success-container" class="success-container" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "User Input Notification",
+  "description": "Plays a notification tone and displays a message when user input is required",
+  "version": "1",
+  "when": {
+    "type": "userPrompt"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "echo -e '\\a' && echo \"🔔 User input needed - please respond to continue\""
+  }
+}

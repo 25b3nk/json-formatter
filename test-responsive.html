@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout Test - JSON Formatter</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/syntax.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <style>
+        /* Test helper styles */
+        .test-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 1000;
+        }
+        .breakpoint-indicator {
+            font-weight: bold;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <div>Viewport: <span id="viewport-width">-</span>px × <span id="viewport-height">-</span>px</div>
+        <div>Breakpoint: <span class="breakpoint-indicator" id="breakpoint">-</span></div>
+        <div style="margin-top: 10px; font-size: 10px;">
+            Resize window to test:<br>
+            • &lt; 768px: Mobile (stacked)<br>
+            • ≥ 768px: Desktop (side-by-side)<br>
+            • ≥ 1024px: Large desktop<br>
+            • ≥ 1400px: Extra large
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>JSON Formatter & Validator</h1>
+            <p class="subtitle">Responsive Layout Test</p>
+        </header>
+
+        <main class="formatter-layout">
+            <section class="input-section">
+                <div class="section-header">
+                    <h2>Input</h2>
+                </div>
+                <textarea 
+                    id="json-input" 
+                    class="json-input" 
+                    placeholder="Paste your JSON here..."
+                    aria-label="JSON input area"
+                    spellcheck="false"
+                >{"test": "data", "nested": {"value": 123}}</textarea>
+            </section>
+
+            <section class="output-section">
+                <div class="section-header">
+                    <h2>Output</h2>
+                </div>
+                <div 
+                    id="json-output" 
+                    class="json-output"
+                    aria-label="Formatted JSON output"
+                >{
+  "test": "data",
+  "nested": {
+    "value": 123
+  }
+}</div>
+            </section>
+        </main>
+
+        <div class="control-panel">
+            <button class="btn btn-primary">Format</button>
+            <button class="btn btn-secondary">Minify</button>
+            <button class="btn btn-secondary">Copy</button>
+            <button class="btn btn-secondary">Clear</button>
+        </div>
+    </div>
+
+    <script>
+        function updateViewportInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('viewport-width').textContent = width;
+            document.getElementById('viewport-height').textContent = height;
+            
+            let breakpoint = '';
+            if (width < 768) {
+                breakpoint = 'Mobile (< 768px)';
+            } else if (width < 1024) {
+                breakpoint = 'Tablet (768px - 1023px)';
+            } else if (width < 1400) {
+                breakpoint = 'Desktop (1024px - 1399px)';
+            } else {
+                breakpoint = 'Large Desktop (≥ 1400px)';
+            }
+            document.getElementById('breakpoint').textContent = breakpoint;
+        }
+        
+        updateViewportInfo();
+        window.addEventListener('resize', updateViewportInfo);
+    </script>
+</body>
+</html>
